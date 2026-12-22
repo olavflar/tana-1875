@@ -682,9 +682,9 @@ dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0}dd{margin:0
 #det p{margin:12px 0 0;font-size:.9rem}
 table{border-collapse:collapse;width:100%;font-size:.9rem}th{text-align:right;border-bottom:1px solid var(--ink);padding:4px;vertical-align:bottom}th:first-child,td:first-child{text-align:left}
 td{padding:2px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-td button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 0}td button:focus-visible,.leaflet-marker-icon:focus-visible{outline:3px solid #000;outline-offset:2px}
+tbody th{font-weight:400;border-bottom:1px solid var(--line);padding:2px 4px}#tab button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 0}#tab button:focus-visible,.leaflet-marker-icon:focus-visible{outline:3px solid #000;outline-offset:2px}
 tr.on{background:var(--sel)}
-.pie{background:none;border:0}.pie svg{display:block;overflow:visible;filter:drop-shadow(0 1px 1px #0005)}
+.pie{background:none;border:0;display:grid;place-items:center}.pie svg{display:block;overflow:visible;filter:drop-shadow(0 1px 1px #0005)}
 .pie.on circle.r{stroke:#000;stroke-width:3}
 .nm{border:0;font:600 13px/1.35 system-ui;color:var(--ink);background:#fff;border-radius:3px;padding:1px 6px;box-shadow:0 0 0 1px #0002}.leaflet-tooltip.nm{margin:0}.nm:before{display:none}
 .hn{font:700 13px system-ui;letter-spacing:.08em;color:#33332f;white-space:nowrap}
@@ -704,7 +704,7 @@ tr.on{background:var(--sel)}
 <ul class="key" id="key"></ul>
 <p class="mut" id="sz"></p>
 <section id="det" aria-live="polite"></section>
-<h2 id="th"></h2><table id="tab"></table>
+<h2 id="th"></h2><table id="tab" aria-labelledby="th"></table>
 <h2>Kart</h2>
 <label><input type="checkbox" id="gr" checked>Herredsgrenser 1866</label>
 <label><input type="checkbox" id="du" checked>Dempet bakgrunn</label>
@@ -714,7 +714,7 @@ tr.on{background:var(--sel)}
 <p class="mut" id="fil" hidden>OpenStreetMap vises bare når siden ligger på en nettserver. Start den med <b>Start kart.command</b>.</p>
 <h2>Kilder</h2>
 <p class="mut">Tall: tabell 1 og 2 i artikkelen «Loddetorsk og samfunnsutvikling», etter fiskeriberetningen for 1875 og folketellingen 1875/1876. Herredsgrenser: etter Bottolfsen 1990, tegnet på grunnlag av dagens kommunegrenser. Sørgrensen for Tana er omtrentlig. Stedene er plassert etter Kartverkets stedsnavnregister. Bakgrunnskartet viser dagens veier og steder.</p>
-</aside><div id="map"></div>
+</aside><main id="map" aria-label="Kart. Tallene står også i tabellen."></main>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -775,7 +775,7 @@ function pie(d,c,r){const t=sum(d);let a=-Math.PI/2,o='';const nz=d.filter(x=>x)
 const data=()=>v=='e'?E:S;
 function draw(){mk.clearLayers();const q=V[v],z=map.getZoom();
  data().forEach(s=>{const d=q.d(s),n=sum(d),r=rad(n),t=s.n+': '+f(n)+(v=='e'?(T?' fiskere':' personer'):' fiskere');
- const m=L.marker(s.p,{icon:L.divIcon({className:'pie'+(s===sel?' on':''),html:pie(d,q.c,r),iconSize:[2*r,2*r]}),zIndexOffset:Math.round(4000-n*2),riseOnHover:true,title:t,alt:t}).on('click',()=>pick(s)).addTo(mk);
+ const m=L.marker(s.p,{icon:L.divIcon({className:'pie'+(s===sel?' on':''),html:pie(d,q.c,r),iconSize:[Math.max(26,2*r),Math.max(26,2*r)]}),zIndexOffset:Math.round(4000-n*2),riseOnHover:true,title:t,alt:t}).on('click',()=>pick(s)).addTo(mk);
  if(v=='e'||z>=9.5||(z>=8&&n>200))L.marker(s.p,{interactive:false,keyboard:false,zIndexOffset:9000,icon:L.divIcon({className:'',html:'',iconSize:[0,0]})}).bindTooltip(s.n,{permanent:true,direction:DR[s.n]||'bottom',offset:({left:[-r-3,0],right:[r+3,0],top:[0,-r-2]})[DR[s.n]]||[0,r+2],className:'nm'}).addTo(mk)})}
 const row=(k,x,c)=>`<dt>${c?`<i style="background:${c}"></i>`:''}${k}</dt><dd>${x}</dd>`;
 function det(){const q=V[v],s=sel;if(!s){$('det').innerHTML='<p style="margin:0">Velg et sted på kartet eller i tabellen for å se tallene.</p>';return}
@@ -785,8 +785,8 @@ function det(){const q=V[v],s=sel;if(!s){$('det').innerHTML='<p style="margin:0"
  h+='</dl>';if(v=='o'&&s.g)h+=`<p>Kilden oppgir bare lokale fiskere samlet for ${GT[s.g][0]}: ${GT[s.g][1]} til sammen.</p>`;if(v!='e'&&s.m)h+=`<p>${s.m}</p>`;if(v=='e')h+='<p>Symbolet viser omtrent hvor området ligger, ikke et bestemt sted.</p>';$('det').innerHTML=h}
 function tab(){const q=V[v],c=v=='e'?q.k:v=='r'?['Line','Juksa','Begge']:['Lokale','Alle'];
  $('th').textContent=v=='e'?(T?'Fiskere etter område':'Hjemmehørende etter område'):'Fiskere etter sted';
- $('tab').innerHTML=`<thead><tr><th scope="col">${v=='e'?'Område':'Sted'}</th>${c.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>`+data().map((s,i)=>`<tr class="${s===sel?'on':''}"><td><button data-i="${i}">${s.n}</button></td>${(v=='o'?[s.g?'–':f(s.l),f(s.a)]:q.d(s).map(f)).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody>'}
-function pick(s,fly){sel=s;draw();det();tab();if(fly){map.setView(s.p,Math.max(map.getZoom(),9.5));if(innerWidth<=800)$('map').scrollIntoView()}}
+ $('tab').innerHTML=`<thead><tr><th scope="col">${v=='e'?'Område':'Sted'}</th>${c.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>`+data().map((s,i)=>`<tr class="${s===sel?'on':''}"><th scope="row"><button data-i="${i}">${s.n}</button></th>${(v=='o'?[s.g?'–':f(s.l),f(s.a)]:q.d(s).map(f)).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody>'}
+function pick(s,fly){const fo=document.activeElement,mt=fo?.classList?.contains('leaflet-marker-icon')&&fo.title,ti=fo?.dataset?.i;sel=s;draw();det();tab();if(mt)[...document.querySelectorAll('.pie')].find(x=>x.title==mt)?.focus({preventScroll:true});else if(ti!=null)document.querySelector(`#tab [data-i="${ti}"]`)?.focus({preventScroll:true});if(fly){map.setView(s.p,Math.max(map.getZoom(),9.5));if(innerWidth<=800)$('map').scrollIntoView()}}
 function fit(){map.fitBounds(L.latLngBounds(v=='e'?[[70.2,27.4],[71.08,29.5]]:[[70.08,26.55],[71.14,29.6]]),{padding:[20,20],animate:false})}
 function all(){const q=V[v];$('intro').textContent=q.i;$('tb').hidden=v!='e';$('key').innerHTML=q.k.map((k,i)=>`<li><i style="background:${q.c[i]}"></i>${k}</li>`).join('');
  $('sz').textContent='Jo større sirkel, desto flere '+(v=='e'&&!T?'personer.':'fiskere.');draw();det();tab()}
