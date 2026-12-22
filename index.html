@@ -686,8 +686,8 @@ td button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offs
 tr.on{background:var(--sel)}
 .pie{background:none;border:0}.pie svg{display:block;overflow:visible;filter:drop-shadow(0 1px 1px #0005)}
 .pie.on circle.r{stroke:#000;stroke-width:3}
-.nm{background:none;border:0;box-shadow:none;font:600 12px system-ui;color:var(--ink);padding:0;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}.nm:before{display:none}
-.hn{font:700 13px system-ui;letter-spacing:.08em;color:#4a4a46;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.nm{border:0;font:600 13px/1.35 system-ui;color:var(--ink);background:#fff;border-radius:3px;padding:1px 6px;box-shadow:0 0 0 1px #0002}.leaflet-tooltip.nm{margin:0}.nm:before{display:none}
+.hn{font:700 13px system-ui;letter-spacing:.08em;color:#33332f;white-space:nowrap}
 @media(max-width:800px){body{display:block;height:auto}#map{height:62vh}aside{border:0;padding:16px}body{display:flex;flex-direction:column-reverse;justify-content:flex-end}}
 </style></head><body>
 <aside>
@@ -760,13 +760,14 @@ r:{c:[L1,L2,L3],k:['Bare line','Bare juksa','Både line og juksa'],d:s=>s.r,i:'I
 e:{c:['#257de0','#f2a600','#008a17','#ee7fac'],k:['Norske','Samer','Blandede','Kvener'],d:s=>s.e[T],i:'De norske var flest ytterst i fjorden, samene var flest i de indre fjordstrøkene, og kvenene var den største gruppa i elvedalen. Tallene gjelder Tana herred ved årsskiftet 1875/1876. Betegnelsene er folketellingens egne.'}};
 let v='o',T=0,sel=null;const $=i=>document.getElementById(i),f=n=>n.toLocaleString('nb-NO'),sum=a=>a.reduce((x,y)=>x+y,0);
 const EMB=window.self!==window.top;if(EMB){$('art').hidden=true;const b=document.createElement('base');b.target='_blank';document.head.append(b)}
-const map=L.map('map',{scrollWheelZoom:!EMB,zoomSnap:.5,minZoom:6,maxZoom:14});map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-const B={osm:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-bidragsytere</a>'}),
-kv:L.tileLayer('https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/{z}/{y}/{x}.png',{maxZoom:18,attribution:'© <a href="https://www.kartverket.no">Kartverket</a>'})};
+const map=L.map('map',{scrollWheelZoom:!EMB,zoomSnap:1,minZoom:6,maxZoom:14});map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+const B={osm:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,detectRetina:true,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-bidragsytere</a>'}),
+kv:L.tileLayer('https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/{z}/{y}/{x}.png',{maxZoom:18,detectRetina:true,attribution:'© <a href="https://www.kartverket.no">Kartverket</a>'})};
 const bset=b=>{for(const k in B)B[k].remove();B[b].addTo(map);document.querySelector(`[name=b][value=${b}]`).checked=true};
 const fil=location.protocol==='file:';if(fil){$('fil').hidden=false;document.querySelector('[value=osm]').disabled=true}bset(fil?'kv':'osm');
 const bor=L.layerGroup([L.geoJSON(G,{interactive:false,style:x=>x.properties.l?{color:'#3a3a36',weight:x.properties.t?2.5:1.3,dashArray:'6 5'}:{stroke:false,fillColor:'#e8c56a',fillOpacity:.2}}),
 ...[['LEBESBY',70.33,26.95],['TANA',70.42,28.75],['NESSEBY',70.09,26.75]].map(([n,a,o])=>L.marker([a,o],{interactive:false,keyboard:false,icon:L.divIcon({className:'hn',html:n,iconSize:null})}))]).addTo(map);
+const DR={'Mehamn':'left','Gamvik og Steinvåg':'top','Omgang':'right','Finnkongkeila':'left','Losvik':'right','Skarfjord':'left','Skånsvåg':'top','Bukkekeila':'top','Kvitnes':'left','Store Molvik':'left','Kjølnes':'right','Løkvik':'right','Kongsfjord':'right','Sværholt':'left','Kjøllefjord':'left','Skjøtningberg':'left','Sandfjord og Bønes':'left','Revnes':'top'};
 const mk=L.layerGroup().addTo(map),rad=n=>Math.max(6,Math.sqrt(n)*(v=='e'?(T?2.1:1.35):.95)*Math.min(1.6,Math.pow(1.25,map.getZoom()-8.5)));
 function pie(d,c,r){const t=sum(d);let a=-Math.PI/2,o='';const nz=d.filter(x=>x).length;
  d.forEach((x,i)=>{if(!x)return;if(nz==1){o+=`<circle r="${r}" fill="${c[i]}"/>`;return}const b=a+x/t*2*Math.PI,p=q=>`${r*Math.cos(q)} ${r*Math.sin(q)}`;o+=`<path d="M0 0L${p(a)}A${r} ${r} 0 ${b-a>Math.PI?1:0} 1 ${p(b)}Z" fill="${c[i]}" stroke="#fff" stroke-width="1"/>`;a=b});
@@ -775,7 +776,7 @@ const data=()=>v=='e'?E:S;
 function draw(){mk.clearLayers();const q=V[v],z=map.getZoom();
  data().forEach(s=>{const d=q.d(s),n=sum(d),r=rad(n),t=s.n+': '+f(n)+(v=='e'?(T?' fiskere':' personer'):' fiskere');
  const m=L.marker(s.p,{icon:L.divIcon({className:'pie'+(s===sel?' on':''),html:pie(d,q.c,r),iconSize:[2*r,2*r]}),zIndexOffset:Math.round(4000-n*2),riseOnHover:true,title:t,alt:t}).on('click',()=>pick(s)).addTo(mk);
- if(v=='e'||z>=9.5||(z>=8&&n>200))L.marker(s.p,{interactive:false,keyboard:false,zIndexOffset:9000,icon:L.divIcon({className:'',html:'',iconSize:[0,0]})}).bindTooltip(s.n,{permanent:true,direction:'bottom',offset:[0,r-4],className:'nm'}).addTo(mk)})}
+ if(v=='e'||z>=9.5||(z>=8&&n>200))L.marker(s.p,{interactive:false,keyboard:false,zIndexOffset:9000,icon:L.divIcon({className:'',html:'',iconSize:[0,0]})}).bindTooltip(s.n,{permanent:true,direction:DR[s.n]||'bottom',offset:({left:[-r-3,0],right:[r+3,0],top:[0,-r-2]})[DR[s.n]]||[0,r+2],className:'nm'}).addTo(mk)})}
 const row=(k,x,c)=>`<dt>${c?`<i style="background:${c}"></i>`:''}${k}</dt><dd>${x}</dd>`;
 function det(){const q=V[v],s=sel;if(!s){$('det').innerHTML='<p style="margin:0">Velg et sted på kartet eller i tabellen for å se tallene.</p>';return}
  const d=q.d(s),n=sum(d);let h=`<h2>${s.n}</h2><div class="mut">${v=='e'?s.h:s.h.replace(/(Lebesby|Tana|Nesseby)/,'$1 herred')}</div><div class="st">${d.map((x,i)=>x?`<span style="flex:${x};background:${q.c[i]}"></span>`:'').join('')}</div><dl>`;
