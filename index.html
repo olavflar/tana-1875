@@ -693,7 +693,7 @@ tr.on{background:var(--sel)}
 <aside>
 <h1>Vårfisket i Tana 1875</h1>
 <p id="intro"></p>
-<p><a href="artikkel.html" style="color:inherit">Les artikkelen «Loddetorsk og samfunnsutvikling»</a></p>
+<p id="art"><a href="artikkel.html" style="color:inherit">Les artikkelen «Loddetorsk og samfunnsutvikling»</a></p>
 <fieldset id="view"><legend>Vis på kartet</legend>
 <label><input type="radio" name="v" value="o" checked>Lokale og tilreisende fiskere</label>
 <label><input type="radio" name="v" value="r">Redskap</label>
@@ -759,7 +759,8 @@ const V={o:{c:[L1,L2,GR],k:['Lokale (fra Tana fogderi)','Tilreisende','Fordeling
 r:{c:[L1,L2,L3],k:['Bare line','Bare juksa','Både line og juksa'],d:s=>s.r,i:'I Tana herred var det bare fiskerne på vestsiden, fra Finnkongkeila og innover, som drev kun med line. Der var nesten alle lokale. Tallene gjelder alle fiskere fra Norge, lokale og tilreisende samlet, 10. mai 1875.'},
 e:{c:['#257de0','#f2a600','#008a17','#ee7fac'],k:['Norske','Samer','Blandede','Kvener'],d:s=>s.e[T],i:'De norske var flest ytterst i fjorden, samene var flest i de indre fjordstrøkene, og kvenene var den største gruppa i elvedalen. Tallene gjelder Tana herred ved årsskiftet 1875/1876. Betegnelsene er folketellingens egne.'}};
 let v='o',T=0,sel=null;const $=i=>document.getElementById(i),f=n=>n.toLocaleString('nb-NO'),sum=a=>a.reduce((x,y)=>x+y,0);
-const map=L.map('map',{zoomSnap:.5,minZoom:6,maxZoom:14});map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+const EMB=window.self!==window.top;if(EMB){$('art').hidden=true;const b=document.createElement('base');b.target='_blank';document.head.append(b)}
+const map=L.map('map',{scrollWheelZoom:!EMB,zoomSnap:.5,minZoom:6,maxZoom:14});map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
 const B={osm:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-bidragsytere</a>'}),
 kv:L.tileLayer('https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/{z}/{y}/{x}.png',{maxZoom:18,attribution:'© <a href="https://www.kartverket.no">Kartverket</a>'})};
 const bset=b=>{for(const k in B)B[k].remove();B[b].addTo(map);document.querySelector(`[name=b][value=${b}]`).checked=true};
