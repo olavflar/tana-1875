@@ -685,7 +685,7 @@ td{padding:2px 4px;text-align:right;border-bottom:1px solid var(--line);font-var
 tbody th{font-weight:400;border-bottom:1px solid var(--line);padding:2px 4px}#tab button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 0}#tab button:focus-visible,.leaflet-marker-icon:focus-visible{outline:3px solid #000;outline-offset:2px}
 tr.on{background:var(--sel)}
 .pie{background:none;border:0;display:grid;place-items:center}.pie svg{display:block;overflow:visible;filter:drop-shadow(0 1px 1px #0005)}
-.pie.on circle.r{stroke:#000;stroke-width:3}
+.pie.on circle.r{stroke:#000;stroke-width:4}
 .nm{border:0;font:600 13px/1.35 'Libre Caslon Text',Georgia,'Times New Roman',serif;color:var(--ink);background:#f9f3e4;border-radius:3px;padding:1px 6px;box-shadow:0 0 0 1px #0002}.leaflet-tooltip.nm{margin:0}.nm:before{display:none}
 .hn{font:700 13px 'Libre Caslon Text',Georgia,'Times New Roman',serif;letter-spacing:.08em;color:#2a241c;white-space:nowrap}
 @media(max-width:800px){body{display:block;height:auto}main{height:62vh}aside{border:0;padding:16px}body{display:flex;flex-direction:column-reverse;justify-content:flex-end}}
@@ -769,7 +769,7 @@ const DR={'Mehamn':'left','Gamvik og Steinvåg':'top','Omgang':'right','Finnkong
 const mk=L.layerGroup().addTo(map),rad=n=>Math.max(6,Math.sqrt(n)*(v=='e'?(T?2.1:1.35):.95)*Math.min(1.6,Math.pow(1.25,map.getZoom()-8.5)));
 function pie(d,c,r){const t=sum(d);let a=-Math.PI/2,o='';const nz=d.filter(x=>x).length;
  d.forEach((x,i)=>{if(!x)return;if(nz==1){o+=`<circle r="${r}" fill="${c[i]}"/>`;return}const b=a+x/t*2*Math.PI,p=q=>`${r*Math.cos(q)} ${r*Math.sin(q)}`;o+=`<path d="M0 0L${p(a)}A${r} ${r} 0 ${b-a>Math.PI?1:0} 1 ${p(b)}Z" fill="${c[i]}" stroke="#f9f3e4" stroke-width="1"/>`;a=b});
- return `<svg width="${2*r}" height="${2*r}" viewBox="${-r} ${-r} ${2*r} ${2*r}" aria-hidden="true">${o}<circle class="r" r="${r}" fill="none" stroke="#f9f3e4" stroke-width="1.5"/></svg>`}
+ return `<svg width="${2*r}" height="${2*r}" viewBox="${-r} ${-r} ${2*r} ${2*r}" aria-hidden="true">${o}<circle class="r" r="${r}" fill="none" stroke="#2a241c" stroke-width="1.25"/></svg>`}
 const data=()=>v=='e'?E:S;
 function draw(){mk.clearLayers();const q=V[v],z=map.getZoom();
  data().forEach(s=>{const d=q.d(s),n=sum(d),r=rad(n),t=s.n+': '+f(n)+(v=='e'?(T?' fiskere':' personer'):' fiskere');
